@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionX | Graduation Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:#000;
+color:#fff;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+/* START SCREEN */
+#startScreen{
+position:fixed;
+width:100%;
+height:100vh;
+background:radial-gradient(circle at center,#001f2e,#000);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:9999;
+cursor:pointer;
+}
+
+#startScreen h1{
+font-family:'Orbitron',sans-serif;
+font-size:60px;
+background:linear-gradient(90deg,#00f0ff,#8a2be2);
+-webkit-background-clip:text;
+color:transparent;
+text-shadow:0 0 20px #00f0ff;
+}
+
+#startScreen p{
+margin-top:20px;
+font-size:20px;
+color:#aaa;
+}
+
+.tap{
+margin-top:40px;
+padding:15px 40px;
+border:2px solid #00f0ff;
+border-radius:40px;
+font-size:18px;
+transition:.3s;
+}
+
+.tap:hover{
+background:#00f0ff;
+color:#000;
+}
+
+/* VIDEO SECTION */
+#adSection{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#000;
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+#adSection video{
+max-width:95%;
+max-height:90vh;
+width:auto;
+height:auto;
+object-fit:contain;
+display:block;
+}
+
+/* WEBSITE */
+#website{
+display:none;
+overflow:auto;
+padding:80px 20px;
+background:#000;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+h2{
+font-size:42px;
+margin-bottom:25px;
+font-family:'Orbitron',sans-serif;
+color:#00f0ff;
+}
+
+p{
+max-width:800px;
+line-height:1.8;
+color:#ccc;
+font-size:18px;
+}
+
+img{
+max-width:80%;
+border-radius:20px;
+box-shadow:0 0 40px #00f0ff55;
+margin-top:20px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+<h1>VisionX</h1>
+<p>The Future of Instant Communication</p>
+<div class="tap">Tap to Experience</div>
+</div>
+
+<!-- VIDEO -->
+<div id="adSection">
+<video id="mainVideo" playsinline preload="auto">
+<source src="video.mp4" type="video/mp4">
+</video>
+</div>
+
+<!-- WEBSITE -->
+<div id="website">
+
+<section>
+<h2>Re Imagining Communication</h2>
+<p>
+VisionX is a revolutionary smart glasses concept designed to eliminate language barriers instantly.
+With real-time voice recognition and live translation technology, VisionX listens, understands, and displays translated speech directly in front of your eyes.
+No delays. No confusion. Just seamless understanding.
+</p>
+</section>
+
+<section>
+<h2>How It Works</h2>
+<p>
+Using advanced AI speech processing, VisionX captures spoken language,
+analyzes tone and context, then converts it into your preferred language within milliseconds.
+The translation appears as a subtle holographic overlay inside the lens,
+allowing you to maintain natural eye contact while understanding every word.
+</p>
+<img src="poster.jpg">
+</section>
+
+<section>
+<h2>Designed for the Future</h2>
+<p>
+VisionX combines modern wearable technology with futuristic design.
+Lightweight materials, intuitive controls, and immersive augmented display
+make it suitable for travel, business meetings, education, and global collaboration.
+</p>
+</section>
+
+<section>
+<h2>Live Experience Concept</h2>
+<p>
+Imagine walking into a room where everyone speaks a different language —
+yet you understand everything instantly.
+VisionX empowers connection beyond borders.
+It is not just a device.
+It is a bridge between cultures.
+</p>
+<img src="character.jpg">
+</section>
+
+<footer>
+© 2026 VisionX Graduation Project | Designed & Developed by Our Team
+</footer>
+
+</div>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+const startScreen = document.getElementById("startScreen");
+const videoSection = document.getElementById("adSection");
+const video = document.getElementById("mainVideo");
+const website = document.getElementById("website");
+const music = document.getElementById("bgMusic");
+
+startScreen.addEventListener("click", function(){
+
+// اخفاء شاشة البداية
+startScreen.style.display="none";
+videoSection.style.display="flex";
+
+// تشغيل الفيديو بالصوت
+video.muted = false;
+video.play();
+
+// تجهيز الموسيقى (عشان المتصفح يسمح بيها)
+music.volume = 0.3;
+music.play().then(()=>{
+    music.pause();
+    music.currentTime = 0;
+}).catch(()=>{});
+
+// بعد انتهاء الفيديو
+video.onended = function(){
+    videoSection.style.display="none";
+    website.style.display="block";
+    document.body.style.overflow="auto";
+
+    music.play();
+}
+
+});
+</script>
+
+</body>
+</html>
